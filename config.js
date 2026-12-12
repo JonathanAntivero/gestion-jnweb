@@ -1,0 +1,16 @@
+// Lo único que hay que cambiar para cada empresa
+window.CONFIG = {
+  empresa: "JN Web - Desarrollo Web",
+  color: "#167cb8",
+  logo: "fotos/logo2.jpg",               // ej. "logo.png" (copiar el archivo a esta carpeta). Vacío = muestra el espacio "TU LOGO"
+  moneda: "COP",          // ARS, COP, USD...
+  idioma: "es-CO",          // es-CO, es-AR, en-US...
+  prefijoPais: "54",      // para WhatsApp (Argentina móvil: cargar el número con 9 adelante)
+  servicios: ["Desarrollo Web", "Mejoras web", "Mantenimiento", "Otro"],
+  categoriasGasto: ["Hosting", "Dominios", "Base de datos", "", "Otros"],
+  // Crédito discreto al pie. Dejar texto vacío ("") para ocultarlo
+  creditos: { texto: "JN Web", url: "https://www.jnweb.dev" },
+  // Dejar vacío = modo demo (datos ficticios guardados solo en este navegador)
+  supabaseUrl: "",
+  supabaseKey: ""         // clave pública (anon / publishable). NUNCA la service_role
+};
