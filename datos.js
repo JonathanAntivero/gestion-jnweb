@@ -84,7 +84,12 @@
       sb = supabase.createClient(C.supabaseUrl, C.supabaseKey);
       return !!ok(await sb.auth.getSession()).session;
     },
-    async entrar(email, password) { ok(await sb.auth.signInWithPassword({ email, password })); },
+    async entrar(email, password) {
+  const r = await sb.auth.signInWithPassword({ email, password });
+  console.log("RESPUESTA SUPABASE:", r);
+  if (r.error) throw r.error;
+  return r.data.session;
+},
     async salir() { await sb.auth.signOut(); },
     async todo() {
       const d = {};
