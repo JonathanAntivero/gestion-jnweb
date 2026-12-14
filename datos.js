@@ -1,16 +1,17 @@
 // Capa de datos: demo (navegador) o Supabase
 (() => {
   const C = window.CONFIG;
-  const TABLAS = ["clientes", "trabajos", "pagos", "gastos", "visitas"];
+  const TABLAS = ["clientes", "trabajos", "pagos", "gastos", "visitas", "cuentas", "emisor"];
   const CLAVE = "gestion:" + C.empresa;
   const nuevoId = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ (Math.random() * 16 >> c / 4)).toString(16)));
   const fecha = d => { const f = new Date(); f.setDate(f.getDate() + d); return `${f.getFullYear()}-${String(f.getMonth() + 1).padStart(2, "0")}-${String(f.getDate()).padStart(2, "0")}`; };
-  const vacio = () => ({ clientes: [], trabajos: [], pagos: [], gastos: [], visitas: [] });
+  const vacio = () => Object.fromEntries(TABLAS.map(t => [t, []]));
 
   function ejemplo() {
     const a = nuevoId(), b = nuevoId(), t = nuevoId(), u = nuevoId();
     const cat = C.categoriasGasto;
     return {
+      cuentas: [], emisor: [],
       clientes: [
         { id: a, nombre: "Cliente Demo Uno", direccion: "Calle Ficticia 123", telefono: "9 000 000 0001", notas: "" },
         { id: b, nombre: "Cliente Demo Dos", direccion: "Av. Ejemplo 456", telefono: "9 000 000 0002", notas: "" }],
@@ -31,7 +32,7 @@
     async iniciar() {
       try { this.db = JSON.parse(localStorage.getItem(CLAVE)); } catch {}
       if (!this.db) { this.db = ejemplo(); this.persistir(); }
-      if (!this.db.gastos) this.db.gastos = [];
+      for (const t of TABLAS) if (!this.db[t]) this.db[t] = [];   // datos guardados con una versión anterior
       return true;
     },
     persistir() { try { localStorage.setItem(CLAVE, JSON.stringify(this.db)); } catch { alert("No se pudo guardar en este navegador."); } },
@@ -49,8 +50,10 @@
         d.gastos = d.gastos.filter(g => !ids.includes(g.trabajo_id));
         d.trabajos = d.trabajos.filter(t => t.cliente_id !== id);
         d.visitas = d.visitas.filter(v => v.cliente_id !== id);
+        d.cuentas = d.cuentas.filter(c => c.cliente_id !== id);
       }
       if (tabla === "trabajos") {
+        d.cuentas.forEach(c => { if (c.trabajo_id === id) c.trabajo_id = null; });
         d.pagos = d.pagos.filter(p => p.trabajo_id !== id);
         d.gastos = d.gastos.filter(g => g.trabajo_id !== id);
       }
@@ -58,7 +61,7 @@
       this.persistir();
     },
     async importar(d) {   // agrega o actualiza por id; no borra
-      for (const t of TABLAS) for (const r of d[t]) {
+      for (const t of TABLAS) for (const r of d[t] || []) {
         const l = this.db[t], i = l.findIndex(x => x.id === r.id);
         if (i >= 0) l[i] = { ...l[i], ...r }; else l.push(r);
       }
@@ -98,7 +101,7 @@
     async guardar(t, fila) { ok(fila.id ? await sb.from(t).update(fila).eq("id", fila.id).select().single() : await sb.from(t).insert(fila)); },
     async borrar(t, id) { ok(await sb.from(t).delete().eq("id", id).select().single()); },
     async importar(d) {   // agrega o actualiza por id; no borra. Se puede repetir si se corta a mitad
-      for (const t of TABLAS) for (let i = 0; i < d[t].length; i += 500) ok(await sb.from(t).upsert(d[t].slice(i, i + 500), { onConflict: "id" }));
+      for (const t of TABLAS) for (let i = 0; i < (d[t] || []).length; i += 500) ok(await sb.from(t).upsert(d[t].slice(i, i + 500), { onConflict: "id" }));
     }
   };
 

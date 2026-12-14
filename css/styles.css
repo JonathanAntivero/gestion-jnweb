@@ -45,6 +45,12 @@ article.hecha{opacity:.55}
 .dia i{display:block;font-style:normal;font-size:.68rem;background:var(--color);color:#fff;border-radius:10px;width:18px;margin:2px auto 0}
 dialog{border:0;border-radius:14px;width:min(440px,94vw);padding:18px}dialog::backdrop{background:#0007}
 .vacio{color:#777}
+.aviso{background:#fff0c9;padding:10px 12px;border-radius:8px}
+.est.pagada{background:#d3f0dc}.est.anulada{background:#eee;color:#777}
+article.col.pagada{border-color:#3aa764}article.col.anulada{opacity:.55}
+.firma{display:block;max-width:220px;margin-top:10px;border:1px solid #dde3dd;border-radius:8px}
+dialog textarea{min-height:70px}
 footer{text-align:center;font-size:.72rem;color:#8a948c;padding:14px 16px 18px}footer:empty{display:none}footer a{color:inherit}
 #impresion{display:none}.pre{white-space:pre-wrap}
 @media print{header,nav,main,footer,dialog{display:none!important}body{background:#fff}#impresion{display:block;padding:20px}}
+.acciones label{margin:0}

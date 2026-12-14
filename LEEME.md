@@ -1,7 +1,14 @@
 # Gestión de clientes (plantilla)
 
 Incluye: clientes, presupuestos, pagos (anticipos y abonos), gastos por trabajo (materiales, transporte, etc.),
-ganancia estimada y calendario de visitas.
+ganancia estimada, calendario de visitas y cuentas de cobro en PDF.
+
+## Cuentas de cobro
+- Primero completar "Ajustes > Mis datos de cobro" (la firma es opcional). Esos datos no se escriben en el código.
+- Crear desde la pestaña "Cobros" o desde un presupuesto ("Cuenta de cobro").
+- "Enviar" abre el menú de compartir del celular; si el navegador no lo permite, descarga el PDF.
+- La cuenta de cobro no reemplaza a la factura electrónica para quien está obligado a facturar.
+- El PDF usa jsPDF 4.2.1 (licencia MIT), incluido en `lib/`.
 
 ## 1. Probar la demo
 Descomprimir y abrir `index.html`. Los datos son ficticios y quedan solo en ese navegador.

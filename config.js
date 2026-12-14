@@ -5,7 +5,7 @@ window.CONFIG = {
   logo: "fotos/logo2.jpg",               // ej. "logo.png" (copiar el archivo a esta carpeta). Vacío = muestra el espacio "TU LOGO"
   moneda: "COP",          // ARS, COP, USD...
   idioma: "es-CO",          // es-CO, es-AR, en-US...
-  prefijoPais: "54",      // para WhatsApp (Argentina móvil: cargar el número con 9 adelante)
+  prefijoPais: "57",      // para WhatsApp. Números de otro país: escribirlos con + (ej. +54 9 ...)
   servicios: ["Desarrollo Web", "Mejoras web", "Mantenimiento", "Otro"],
   categoriasGasto: ["Hosting", "Dominios", "Base de datos", "", "Otros"],
   // Crédito discreto al pie. Dejar texto vacío ("") para ocultarlo
