@@ -11,6 +11,6 @@ window.CONFIG = {
   // Crédito discreto al pie. Dejar texto vacío ("") para ocultarlo
   creditos: { texto: "JN Web", url: "https://www.jnweb.dev" },
   // Dejar vacío = modo demo (datos ficticios guardados solo en este navegador)
-  supabaseUrl: "https://vvqjzqjvpxxwzqjzq.supabase.co)",  
+  supabaseUrl: "https://vvjoxgodlkwglhtdotpt.supabase.co)",  
   supabaseKey: "sb_publishable_9MYj3cuU2-ebWEPqMmM8_w__KZXyiJT"    
 };
